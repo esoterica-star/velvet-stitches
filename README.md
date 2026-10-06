@@ -32,6 +32,37 @@ For real photos:
 - **Header nav / footer links** — `src/components/Header.tsx`, `src/components/Footer.tsx`
 - **Pages** — `src/app/page.tsx` (home), `src/app/shop/`, `src/app/about/`, `src/app/custom-orders/`, `src/app/contact/`
 
+## She can edit it herself: the Studio Admin (`/admin`)
+
+A private dashboard at **/admin** where she logs in with a password and edits
+products, prices, statuses and photos in plain forms — no code, no GitHub.
+Changes appear on the site immediately. Until the database is connected, the
+site automatically runs on the built-in data in `site.ts` / `products.ts`
+(and the first visit to /admin offers to copy that data into the database).
+
+### One-time setup (~5 minutes in the Vercel dashboard)
+
+1. **Password** — Project → Settings → Environment Variables → add
+   `ADMIN_PASSWORD` with a long password (this is her login).
+2. **Database** — Project → Storage → Create Database → **Postgres** →
+   connect it to this project. Vercel adds `POSTGRES_URL` automatically.
+3. **Photo storage** — Project → Storage → Create **Blob** store → connect.
+   Adds `BLOB_READ_WRITE_TOKEN` automatically.
+4. **Redeploy** (Deployments → ⋯ → Redeploy) so the new variables apply.
+5. Open **yoursite.com/admin**, log in, and press
+   *“Load current pieces into the database”* — the catalog becomes editable.
+
+Local development: copy `.env.example` to `.env.local` and fill in the same
+values. Without them, the site and admin run in fallback mode (no database),
+which is fine for design work.
+
+### How the fallback works
+
+Every storefront page reads products/settings through `src/lib/db.ts` →
+`src/lib/config.ts`. If the database is missing or errors, those helpers
+return the built-in data instead, so the site never goes dark because of the
+DB. The admin page shows a “Not connected” banner in that state.
+
 ## Deploy (free)
 
 1. Push this folder to a GitHub repo

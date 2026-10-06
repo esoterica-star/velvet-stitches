@@ -210,11 +210,11 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
-export function relatedProducts(product: Product, count = 3): Product[] {
-  const sameCategory = products.filter(
+export function relatedProducts(list: Product[], product: Product, count = 3): Product[] {
+  const sameCategory = list.filter(
     (p) => p.category === product.category && p.slug !== product.slug,
   );
-  const others = products.filter(
+  const others = list.filter(
     (p) => p.category !== product.category && p.slug !== product.slug,
   );
   return [...sameCategory, ...others].slice(0, count);

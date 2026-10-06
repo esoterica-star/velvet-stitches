@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
 
 /**
  * Movie-studio intro: a crochet hook works a stitch, the yarn draws
@@ -11,7 +10,7 @@ import { site } from "@/lib/site";
  * it) and a tiny pre-paint script in the layout hides it instantly for
  * repeat visits and reduced-motion users. Plays once per session.
  */
-export default function IntroLoader() {
+export default function IntroLoader({ name }: { name: string }) {
   const [phase, setPhase] = useState<"playing" | "fading" | "hidden">("playing");
 
   useEffect(() => {
@@ -102,7 +101,7 @@ export default function IntroLoader() {
         </svg>
 
         <p className="vs-wordmark mt-8 font-serif text-3xl font-semibold uppercase tracking-[0.35em] text-mist">
-          {site.name}
+          {name}
         </p>
         <p className="vs-sub mt-3 font-mono text-[10px] uppercase tracking-[0.5em] text-fog">
           Handmade · Jeddah · かぎ針編み

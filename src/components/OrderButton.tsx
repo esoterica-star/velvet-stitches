@@ -18,12 +18,17 @@ const variants = {
   light: "bg-ink text-mist hover:bg-panel-2",
 };
 
-function channelHref(channel: Channel, message?: string) {
+function channelHref(
+  channel: Channel,
+  message: string | undefined,
+  dmUrl: string,
+  whatsappUrl: string | null,
+) {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
-  if (channel === "whatsapp" && site.whatsappUrl) {
-    return `${site.whatsappUrl}${text}`;
+  if (channel === "whatsapp" && whatsappUrl) {
+    return `${whatsappUrl}${text}`;
   }
-  return `${site.dmUrl}${text}`;
+  return `${dmUrl}${text}`;
 }
 
 const defaultLabels: Record<Channel, string> = {
@@ -43,6 +48,8 @@ export default function OrderButton({
   channel = "instagram",
   className = "",
   message,
+  dmUrl = site.dmUrl,
+  whatsappUrl = site.whatsappUrl,
 }: {
   children?: ReactNode;
   size?: Size;
@@ -51,10 +58,13 @@ export default function OrderButton({
   className?: string;
   /** Pre-fills the chat with a message (URL-encoded text) */
   message?: string;
+  /** Live values from getSite() — falls back to the built-in site.ts */
+  dmUrl?: string;
+  whatsappUrl?: string | null;
 }) {
   return (
     <a
-      href={channelHref(channel, message)}
+      href={channelHref(channel, message, dmUrl, whatsappUrl)}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex shrink-0 items-center justify-center gap-2 font-mono font-medium uppercase tracking-[0.18em] transition active:scale-[0.98] ${sizes[size]} ${variants[variant]} ${className}`}

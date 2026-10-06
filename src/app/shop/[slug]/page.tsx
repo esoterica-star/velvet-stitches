@@ -5,12 +5,11 @@ import type { Metadata } from "next";
 import OrderButton from "@/components/OrderButton";
 import ProductCard from "@/components/ProductCard";
 import { SigilWatermark } from "@/components/SketchSigil";
-import { categoryLabels, formatPrice, getProduct, products, relatedProducts, statusLabels } from "@/lib/products";
-import { site } from "@/lib/site";
+import { categoryLabels, formatPrice, relatedProducts, statusLabels } from "@/lib/products";
+import { getProduct, getProducts } from "@/lib/db";
+import { getSite } from "@/lib/config";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -18,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return { title: "Not found" };
   return {
     title: product.name,
@@ -32,10 +31,14 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const [product, { products }, site] = await Promise.all([
+    getProduct(slug),
+    getProducts(),
+    getSite(),
+  ]);
   if (!product) notFound();
 
-  const related = relatedProducts(product);
+  const related = relatedProducts(products, product);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -123,6 +126,8 @@ export default async function ProductPage({
                 size="lg"
                 variant="ghost"
                 message={`Hi ${site.name}! I missed out on the ${product.name} — is it coming back, or could I request something similar?`}
+                dmUrl={site.dmUrl}
+                whatsappUrl={site.whatsappUrl}
               >
                 Ask about this one
               </OrderButton>
@@ -130,6 +135,8 @@ export default async function ProductPage({
               <OrderButton
                 size="lg"
                 message={`Hi ${site.name}! I'd love to order the ${product.name} ✦`}
+                dmUrl={site.dmUrl}
+                whatsappUrl={site.whatsappUrl}
               >
                 Order on Instagram
               </OrderButton>

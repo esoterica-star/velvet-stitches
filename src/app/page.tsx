@@ -5,14 +5,24 @@ import Logo from "@/components/Logo";
 import Sigil from "@/components/Sigil";
 import ProductCard from "@/components/ProductCard";
 import { SigilTileArt } from "@/components/SketchSigil";
-import { categoryLabels, products, type Category } from "@/lib/products";
-import { site } from "@/lib/site";
+import { categoryLabels, type Category } from "@/lib/products";
+import { getProducts } from "@/lib/db";
+import { getSite } from "@/lib/config";
 
-export default function Home() {
-  const collections: { key: Category; image: string; alt: string }[] = [
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const site = await getSite();
+  const { products } = await getProducts();
+
+  const baseCollections: { key: Category; image: string; alt: string }[] = [
     { key: "keychains", image: "/products/bunny-keychain.svg", alt: "Crochet bunny keychain" },
     { key: "plushies", image: "/products/axolotl.svg", alt: "Crochet axolotl plush" },
   ];
+  const collections = baseCollections.map((c) => {
+    const first = products.find((p) => p.category === c.key);
+    return first ? { key: c.key, image: first.image, alt: first.imageAlt } : c;
+  });
 
   return (
     <div>
@@ -25,7 +35,7 @@ export default function Home() {
             Handmade crochet · Keychains & Plushies · Jeddah
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <OrderButton size="lg" />
+            <OrderButton size="lg" dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl} />
             <Link
               href="/custom-orders"
               className="inline-flex h-12 items-center rounded-md border border-line px-8 font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-mist transition hover:border-accent hover:text-accent"
@@ -108,7 +118,7 @@ export default function Home() {
             <span aria-hidden className="text-line">|</span>
             <span><span className="text-accent">03</span> Delivered in Jeddah</span>
           </div>
-          <OrderButton size="lg" />
+          <OrderButton size="lg" dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl} />
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog/70">
             {site.deliveryNote} · {site.addressNote}
           </p>

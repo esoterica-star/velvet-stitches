@@ -2,7 +2,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ProductCard from "@/components/ProductCard";
 import OrderButton from "@/components/OrderButton";
-import { categoryLabels, products, type Category } from "@/lib/products";
+import { categoryLabels, type Category } from "@/lib/products";
+import { getProducts } from "@/lib/db";
+import { getSite } from "@/lib/config";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -22,6 +26,7 @@ export default async function ShopPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category } = await searchParams;
+  const [site, { products }] = await Promise.all([getSite(), getProducts()]);
   const active: Category | "all" =
     category === "keychains" || category === "plushies" ? category : "all";
 
@@ -41,7 +46,7 @@ export default async function ShopPage({
             Handmade crochet · Made to order · Jeddah
           </p>
         </div>
-        <OrderButton />
+        <OrderButton dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl} />
       </div>
 
       {/* Category filter */}

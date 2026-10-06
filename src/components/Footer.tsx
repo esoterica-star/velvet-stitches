@@ -3,9 +3,9 @@ import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { site } from "@/lib/site";
+import type { SiteConfig } from "@/lib/config";
 
-export default function Footer() {
+export default function Footer({ site }: { site: SiteConfig }) {
   return (
     <footer className="mt-24 border-t border-line bg-panel/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">

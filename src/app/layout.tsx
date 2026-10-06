@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IntroLoader from "@/components/IntroLoader";
-import { site } from "@/lib/site";
+import { getSite } from "@/lib/config";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,15 +23,19 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${site.name} · Handmade Crochet in Jeddah`,
-    template: `%s · ${site.name}`,
-  },
-  description: site.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSite();
+  return {
+    title: {
+      default: `${s.name} · Handmade Crochet in ${s.city.split(",")[0].trim()}`,
+      template: `%s · ${s.name}`,
+    },
+    description: s.description,
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const s = await getSite();
   return (
     <html
       lang="en"
@@ -45,10 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{if(sessionStorage.getItem("vs-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-vs-intro-off","")}}catch(e){}`,
           }}
         />
-        <IntroLoader />
-        <Header />
+        <IntroLoader name={s.name} />
+        <Header site={s} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer site={s} />
       </body>
     </html>
   );

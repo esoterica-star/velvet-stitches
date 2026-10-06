@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     // own local files — remove once real photos (jpg/webp) replace them.
     dangerouslyAllowSVG: true,
     contentDispositionType: "inline",
+    // Photos uploaded through the Studio Admin live in Vercel Blob.
+    remotePatterns: [
+      { protocol: "https", hostname: "**.public.blob.vercel-storage.com" },
+    ],
   },
 };
 

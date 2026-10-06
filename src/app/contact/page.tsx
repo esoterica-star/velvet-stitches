@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import OrderButton from "@/components/OrderButton";
-import { site } from "@/lib/site";
+import { getSite, type SiteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "FAQ & Contact",
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
     "Delivery times, care instructions, commission questions — everything you need to know before ordering from Velvet Stitch.",
 };
 
-const faqs: { q: string; a: string }[] = [
+function faqList(site: SiteConfig): { q: string; a: string }[] {
+  return [
   {
     q: "How long does an order take?",
     a: "Ready-to-ship pieces leave within 2–3 days. Made-to-order pieces take 1–3 weeks depending on size — keychains are quick, big plushies need more couch time.",
@@ -38,12 +39,15 @@ const faqs: { q: string; a: string }[] = [
     a: "Totally normal! Yarn has travel fluff. Gently reshape it with your fingers and it bounces back within a day.",
   },
   {
-    q: "Can I request a character from a game or anime?",
-    a: "For personal gifts, absolutely — we're careful not to copy official merchandise designs, and we'll tell you honestly if a request doesn't work.",
+    q: "Can I request a character from a game or anime?",      a: "For personal gifts, absolutely — we're careful not to copy official merchandise designs, and we'll tell you honestly if a request doesn't work.",
   },
-];
+  ];
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSite();
+  const faqs = faqList(site);
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <div className="text-center">
@@ -59,13 +63,13 @@ export default function ContactPage() {
         {faqs.map((faq) => (
           <details
             key={faq.q}
-            className="group rounded-xl border border-line bg-panel px-5 py-4 transition open:border-rose/40"
+            className="group rounded-xl border border-line bg-panel px-5 py-4 transition open:border-accent/40"
           >
             <summary className="flex items-center justify-between gap-4 font-serif text-lg font-semibold text-mist">
               {faq.q}
               <span
                 aria-hidden
-                className="shrink-0 text-rose transition-transform group-open:rotate-45"
+                className="shrink-0 text-accent-dim transition-transform group-open:rotate-45"
               >
                 ＋
               </span>
@@ -75,7 +79,7 @@ export default function ContactPage() {
         ))}
       </section>
 
-      <section className="mt-14 rounded-2xl border border-rose/30 bg-gradient-to-br from-wine/60 via-panel to-panel p-8 text-center sm:p-10">
+      <section className="mt-14 rounded-2xl border border-line bg-gradient-to-br from-white/[0.05] via-panel to-panel p-8 text-center sm:p-10">
         <h2 className="font-serif text-3xl font-semibold text-mist">
           Still curious? Just ask.
         </h2>
@@ -84,10 +88,10 @@ export default function ContactPage() {
           hours (unless we’re mid-marathon with a hook in hand).
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-          <OrderButton size="lg" />
+          <OrderButton size="lg" dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl} />
           <a
             href={`mailto:${site.email}`}
-            className="inline-flex h-12 items-center rounded-full border border-line px-8 text-[13px] font-medium uppercase tracking-[0.16em] text-mist transition hover:border-rose hover:text-rose"
+            className="inline-flex h-12 items-center rounded-full border border-line px-8 text-[13px] font-medium uppercase tracking-[0.16em] text-mist transition hover:border-accent hover:text-accent"
           >
             {site.email}
           </a>

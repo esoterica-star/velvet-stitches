@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import OrderButton from "@/components/OrderButton";
-import { site } from "@/lib/site";
+import type { SiteConfig } from "@/lib/config";
 
 const typePrices = {
   keychain: "SAR 20–30",
@@ -12,7 +12,11 @@ const typePrices = {
 
 type OrderType = keyof typeof typePrices;
 
-export default function CustomOrderForm() {
+export default function CustomOrderForm({
+  site,
+}: {
+  site: Pick<SiteConfig, "name" | "email" | "dmUrl" | "whatsappUrl">;
+}) {
   const [type, setType] = useState<OrderType>("keychain");
   const [idea, setIdea] = useState("");
 
@@ -46,8 +50,8 @@ export default function CustomOrderForm() {
               onClick={() => setType(key)}
               className={`rounded-full px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.12em] transition ${
                 type === key
-                  ? "bg-rose text-ink"
-                  : "border border-line text-fog hover:border-rose/60 hover:text-mist"
+                  ? "bg-accent text-ink"
+                  : "border border-line text-fog hover:border-accent/60 hover:text-mist"
               }`}
             >
               {key === "keychain"
@@ -60,7 +64,7 @@ export default function CustomOrderForm() {
         </div>
         <p className="mt-2.5 text-sm text-fog">
           Typical range:{" "}
-          <span className="font-serif text-base font-semibold text-rose">
+          <span className="font-serif text-base font-semibold text-accent">
             {typePrices[type]}
           </span>
         </p>
@@ -74,20 +78,19 @@ export default function CustomOrderForm() {
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
           rows={4}
-          placeholder="e.g. A sleeping black cat with a tiny witch hat, keychain size, pastel purple accents…"
-          className="mt-2.5 w-full resize-y rounded-xl border border-line bg-ink px-4 py-3 text-mist outline-none transition placeholder:text-fog/50 focus:border-rose"
+          placeholder="e.g. A sleeping black cat with a tiny witch hat, keychain size, pastel purple accents…"            className="mt-2.5 w-full resize-y rounded-xl border border-line bg-ink px-4 py-3 text-mist outline-none transition placeholder:text-fog/50 focus:border-accent"
         />
       </label>
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
-        <OrderButton size="lg" message={dmText}>
+        <OrderButton size="lg" message={dmText} dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl}>
           Send my idea on IG
         </OrderButton>
         <p className="text-xs text-fog">
           Prefer email?{" "}
           <a
             href={`mailto:${site.email}`}
-            className="font-medium text-rose underline-offset-4 hover:underline"
+            className="font-medium text-accent underline-offset-4 hover:underline"
           >
             {site.email}
           </a>

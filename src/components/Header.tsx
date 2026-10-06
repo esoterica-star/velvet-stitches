@@ -4,7 +4,7 @@ import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { site } from "@/lib/site";
+import type { SiteConfig } from "@/lib/config";
 
 const nav = [
   { href: "/shop", label: "Catalog" },
@@ -13,7 +13,7 @@ const nav = [
   { href: "/contact", label: "FAQ & Contact" },
 ];
 
-export default function Header() {
+export default function Header({ site }: { site: SiteConfig }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -66,7 +66,9 @@ export default function Header() {
               <WhatsAppIcon className="h-4 w-4" />
             </a>
           )}
-          <OrderButton size="sm">Order</OrderButton>
+          <OrderButton size="sm" dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl}>
+            Order
+          </OrderButton>
         </div>
       </div>
 

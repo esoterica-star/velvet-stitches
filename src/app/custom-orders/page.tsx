@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import OrderButton from "@/components/OrderButton";
 import CustomOrderForm from "@/components/CustomOrderForm";
-import { site } from "@/lib/site";
+import { getSite } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Commissions",
@@ -9,11 +9,13 @@ export const metadata: Metadata = {
     "Commission a one-of-a-kind crochet keychain or plushie — your favorite character, pet, or inside joke, stitched by hand in Jeddah.",
 };
 
-export default function CustomOrdersPage() {
+export default async function CustomOrdersPage() {
+  const site = await getSite();
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
       <div className="text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.45em] text-rose">
+        <p className="text-[11px] font-medium uppercase tracking-[0.45em] text-accent-dim">
           Commissions · open
         </p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-mist sm:text-5xl">
@@ -33,7 +35,7 @@ export default function CustomOrdersPage() {
           ["03", "Watch it live", "Progress photos arrive mid-stitch, so you can squeal early."],
         ].map(([step, title, text]) => (
           <div key={step} className="rounded-2xl border border-line bg-panel p-6">
-            <span className="font-serif text-2xl font-semibold italic text-rose">
+            <span className="font-serif text-2xl font-semibold italic text-accent">
               {step}
             </span>
             <h2 className="mt-2 font-serif text-lg font-semibold text-mist">
@@ -44,7 +46,7 @@ export default function CustomOrdersPage() {
         ))}
       </section>
 
-      <CustomOrderForm />
+      <CustomOrderForm site={site} />
 
       <p className="mt-9 text-center text-sm text-fog">
         Slots are limited each month — commissions close when the queue is
@@ -53,7 +55,7 @@ export default function CustomOrdersPage() {
           href={site.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-rose hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           @{site.instagramHandle}
         </a>{" "}
@@ -61,7 +63,7 @@ export default function CustomOrdersPage() {
       </p>
 
       <div className="mt-10 text-center">
-        <OrderButton size="lg" />
+        <OrderButton size="lg" dmUrl={site.dmUrl} whatsappUrl={site.whatsappUrl} />
       </div>
     </div>
   );
