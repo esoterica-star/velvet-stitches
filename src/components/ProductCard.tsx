@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, statusLabels, type Product } from "@/lib/products";
+import { SigilWatermark, variantForSlug } from "@/components/SketchSigil";
 
 const statusBadge: Record<Product["status"], string> = {
   available: "bg-accent text-ink",
@@ -28,6 +29,12 @@ export default function ProductCard({ product }: { product: Product }) {
 
         {/* bottom gradient so the label always reads */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/25 to-transparent" />
+
+        {/* hand-drawn sigil watermark, straight from her sketchbook */}
+        <SigilWatermark
+          variant={variantForSlug(product.slug)}
+          className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.14] transition-opacity duration-500 group-hover:opacity-[0.26]"
+        />
 
         <span
           className={`absolute left-3 top-3 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.18em] ${statusBadge[product.status]}`}

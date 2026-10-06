@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import OrderButton from "@/components/OrderButton";
 import ProductCard from "@/components/ProductCard";
+import { SigilWatermark } from "@/components/SketchSigil";
 import { categoryLabels, formatPrice, getProduct, products, relatedProducts, statusLabels } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -40,13 +41,13 @@ export default async function ProductPage({
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       {/* Breadcrumb */}
       <nav className="text-[11px] font-medium uppercase tracking-[0.2em] text-fog">
-        <Link href="/shop" className="transition hover:text-rose">
+        <Link href="/shop" className="transition hover:text-accent">
           Shop
         </Link>
         <span className="mx-2.5 text-line">/</span>
         <Link
           href={`/shop?category=${product.category}`}
-          className="transition hover:text-rose"
+          className="transition hover:text-accent"
         >
           {categoryLabels[product.category]}
         </Link>
@@ -57,7 +58,7 @@ export default async function ProductPage({
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         {/* Photo */}
         <div className="relative">
-          <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-rose/20 via-transparent to-wine/40 blur-sm" />
+          <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-white/[0.08] via-transparent to-white/[0.05] blur-sm" />
           <div className="relative overflow-hidden rounded-[2rem] border border-line bg-panel-2 shadow-2xl">
             <Image
               src={product.image}
@@ -67,12 +68,16 @@ export default async function ProductPage({
               priority
               className="h-auto w-full"
             />
+            <SigilWatermark
+              variant={2}
+              className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.12]"
+            />
           </div>
         </div>
 
         {/* Info */}
         <div className="flex flex-col">
-          <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-rose">
+          <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-accent-dim">
             {categoryLabels[product.category]}
           </p>
           <h1 className="mt-2 font-serif text-4xl font-semibold leading-tight text-mist sm:text-5xl">
@@ -81,7 +86,7 @@ export default async function ProductPage({
           <p className="mt-3 text-lg text-fog">{product.blurb}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="font-serif text-4xl font-semibold text-rose">
+            <span className="font-serif text-4xl font-semibold text-accent">
               {formatPrice(product)}
             </span>
             <span
@@ -89,8 +94,8 @@ export default async function ProductPage({
                 product.status === "sold"
                   ? "border border-line bg-panel-2 text-fog"
                   : product.status === "available"
-                    ? "bg-blush text-ink"
-                    : "bg-rose text-ink"
+                    ? "border border-accent/60 bg-ink text-accent"
+                    : "bg-accent text-ink"
               }`}
             >
               {statusLabels[product.status]}
@@ -100,7 +105,7 @@ export default async function ProductPage({
           <ul className="mt-7 space-y-3 rounded-2xl border border-line bg-panel p-6 text-sm text-mist/85">
             {product.details.map((detail) => (
               <li key={detail} className="flex gap-3">
-                <span aria-hidden className="text-rose">
+                <span aria-hidden className="text-accent-dim">
                   ✦
                 </span>
                 {detail}

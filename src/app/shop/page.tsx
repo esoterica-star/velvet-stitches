@@ -55,8 +55,8 @@ export default async function ShopPage({
               href={href}
               className={`rounded-full px-5 py-2 text-[12px] font-medium uppercase tracking-[0.14em] transition ${
                 isActive
-                  ? "bg-rose text-ink"
-                  : "border border-line bg-panel text-fog hover:border-rose/60 hover:text-mist"
+                  ? "bg-accent text-ink"
+                  : "border border-line bg-panel text-fog hover:border-accent/60 hover:text-mist"
               }`}
             >
               {f.label}

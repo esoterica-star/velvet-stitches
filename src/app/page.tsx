@@ -4,6 +4,7 @@ import OrderButton from "@/components/OrderButton";
 import Logo from "@/components/Logo";
 import Sigil from "@/components/Sigil";
 import ProductCard from "@/components/ProductCard";
+import { SigilTileArt } from "@/components/SketchSigil";
 import { categoryLabels, products, type Category } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -55,6 +56,7 @@ export default function Home() {
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/20 to-transparent" />
+                  <SigilTileArt className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.16]" />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-fog">
